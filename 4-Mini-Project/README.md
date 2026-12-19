@@ -62,4 +62,4 @@ Test results and the one prompt improvement/re-test are recorded in `test-log.md
 ## Live app
 
 Deploy `app.py` to Streamlit Community Cloud and add the live link here before submission:
-`https://YOUR-APP-LINK.streamlit.app`
+`https://mini-project-hvblappjqotmdgb9egz7oat.streamlit.app/`
