@@ -1,0 +1,12 @@
+Evaluate each same-module candidate bug pair below and decide whether Bug A and Bug B describe the same underlying defect.
+Return a valid JSON object with a single key "decisions" containing a list with one object per pair_id:
+{{"decisions": [{{"pair_id": 0, "duplicate": true or false, "reason": "short evidence-based explanation"}}]}}
+
+Rules:
+- Compare behavior, affected flow, and reproduction steps carefully.
+- Do not treat only a shared module or generic title as proof.
+- An empty steps field alone is not sufficient to declare a duplicate unless the titles specifically describe the exact same failure behavior.
+- Return every pair_id from the input exactly once.
+
+Candidate pairs:
+{pairs_json}

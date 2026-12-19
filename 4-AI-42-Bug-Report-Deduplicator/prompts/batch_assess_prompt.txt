@@ -1,0 +1,12 @@
+For each unique bug report below, assign an independent AI severity and write a concise developer-ready summary.
+Return a valid JSON object with a single key "assessments" containing one object per bug_id:
+{{"assessments": [{{"bug_id": "BUG-0001", "ai_severity": "Low|Medium|High|Critical", "justification": "short impact/scope/risk reason", "developer_summary": "concise summary covering affected behavior, repro steps (or note if missing), and suggested validation check"}}]}}
+
+Rules:
+- ai_severity must be exactly one of: Low, Medium, High, Critical.
+- Base severity on user impact, blast radius, and security/data-loss/payment risk.
+- Do not invent reproduction steps or facts not present in the bug data.
+- Return every bug_id from the input exactly once.
+
+Bugs:
+{bugs_json}

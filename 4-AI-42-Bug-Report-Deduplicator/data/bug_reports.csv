@@ -1,0 +1,113 @@
+bug_id,module,reported_on,title,steps,reporter_severity
+BUG-0001,Login,2026-01-02,Unable to login after password reset,"Open login, reset password, try sign in",Medium
+BUG-0002,Login,2026-01-03,Unable to login after password reset again,,High
+BUG-0003,Cart,2026-01-04,Cart items disappear after refresh,"Add item, refresh page",Critical
+BUG-0004,Cart,2026-01-05,Cart items disappear after refresh again,,Low
+BUG-0005,Payments,2026-01-06,Payment page shows duplicate charge,"Submit payment, review transaction",Medium
+BUG-0006,Payments,2026-01-07,Payment page shows duplicate charge again,,High
+BUG-0007,Search,2026-01-08,Search results do not load,"Enter keyword, submit search",Critical
+BUG-0008,Search,2026-01-09,Search results do not load again,,Low
+BUG-0009,Checkout,2026-01-10,Checkout freezes on final submit,"Add item, checkout, submit",Medium
+BUG-0010,Checkout,2026-01-11,Checkout freezes on final submit again,,High
+BUG-0011,Profile,2026-01-12,Profile image upload fails,"Open profile, select JPEG, save",Critical
+BUG-0012,Profile,2026-01-13,Profile image upload fails again,,Low
+BUG-0013,Notifications,2026-01-14,Email notification sent twice for one order,"Place order, check inbox, observe two identical confirmation emails",Low
+BUG-0014,Notifications,2026-01-15,Email notifications sent twice per order,Complete purchase and inspect email log for duplicate messages,Medium
+BUG-0015,Cart,2026-01-16,Promo code applied twice to cart total,"Open cart, enter SAVE10, click Apply rapidly twice",Low
+BUG-0016,Cart,2026-01-17,Promo code applied twice on cart total,"Add product, double-click apply coupon button, total discounts twice",High
+BUG-0017,Payments,2026-01-18,3DS verification modal hangs after OTP,"Enter card, submit OTP in 3DS modal, spinner never resolves",Medium
+BUG-0018,Payments,2026-01-19,3DS verification modal hangs after OTP entry,"Pay with Visa, type 6-digit OTP, screen stays frozen",Critical
+BUG-0019,Login,2026-01-20,OAuth Google sign-in redirects to 404,"Click Continue with Google, authorize, lands on /auth/callback 404",High
+BUG-0020,Login,2026-01-21,OAuth Google sign-in redirects to 404 page,,Critical
+BUG-0021,Login,2026-01-22,Session token fails after password update,"Update password in settings, active session throws 401 on valid token",Medium
+BUG-0022,Login,2026-01-23,Session token stays valid after user logout,"Click Logout, replay old auth cookie, private endpoints still return 200",Low
+BUG-0023,Search,2026-01-24,Search filter resets when changing page,"Set max price $50, click page 2, price filter clears",Medium
+BUG-0024,Search,2026-01-25,Search filter resets when changing sort,"Select brand filter, change sort order to newest, brand checkbox unchecks",Low
+BUG-0025,Checkout,2026-01-26,Shipping address validation rejects valid postal code,"Enter 5-digit ZIP 02138, form rejects valid US postal code",High
+BUG-0026,Checkout,2026-01-27,Shipping address validation accepts empty postal code,"Leave ZIP field blank, click Continue, order proceeds without postal code",Medium
+BUG-0027,Login,2026-01-28,Caps Lock warning missing on password input,"Enable Caps Lock, type password, no indicator shown",Critical
+BUG-0028,Login,2026-01-29,MFA backup code rejected on first attempt,"Enter valid 8-char recovery code, fails once then works on retry",High
+BUG-0029,Login,2026-01-30,Remember me checkbox resets after browser restart,"Check Remember me, sign in, reopen browser, prompted to login",Low
+BUG-0030,Login,2026-01-31,Account lockout counter never clears after cooldown,"Fail login 5 times, wait 30 minutes, account still locked",High
+BUG-0031,Login,2026-02-01,Magic link opens blank screen on mobile Safari,"Tap email magic link on iOS Safari, white screen renders",High
+BUG-0032,Login,2026-02-02,Error banner overlaps forgot password link,"Submit wrong credentials at 375px width, red toast hides link",Low
+BUG-0033,Login,2026-02-03,LDAP SSO login fails for hyphenated usernames,"Sign in with user jane-doe via SSO, server throws 400",Medium
+BUG-0034,Login,2026-02-04,Password visibility eye icon unreadable in dark mode,"Switch OS to dark theme, open login, eye SVG blends into background",Low
+BUG-0035,Login,2026-02-05,Rate limit returns 500 instead of 429 on brute force,"Send 20 POST /login requests in 5s, API responds HTTP 500",High
+BUG-0036,Login,2026-02-06,Biometric prompt loops infinitely after cancellation,"Tap FaceID, press Cancel, prompt immediately reopens",Medium
+BUG-0037,Login,2026-02-07,Redirect URL parameter allows external domain,"Visit /login?next=https://example.org and sign in, redirects offsite",Low
+BUG-0038,Cart,2026-02-01,Quantity spinner accepts negative numbers,"Type -3 into cart quantity box, subtotal turns negative",Medium
+BUG-0039,Cart,2026-02-02,Out of stock badge missing in mini cart drawer,"Item goes out of stock in backend, mini cart still shows Add",High
+BUG-0040,Cart,2026-02-03,Guest cart does not merge after sign in,"Add 2 items as guest, login, cart becomes empty",High
+BUG-0041,Cart,2026-02-04,Remove item button requires two clicks on touchscreens,"Tap trash icon on Android Chrome, first tap only triggers hover",Medium
+BUG-0042,Cart,2026-02-05,Gift wrap fee remains after unchecking option,"Enable gift wrap, uncheck it, $4.99 fee stays in summary",High
+BUG-0043,Cart,2026-02-06,Saved for later list truncates long product titles,"Save 90-char product name, text clips without ellipsis",Low
+BUG-0044,Cart,2026-02-07,Currency symbol displays USD instead of EUR,"Switch locale to DE, open cart, prices still show $ sign",Medium
+BUG-0045,Cart,2026-02-08,Max inventory cap ignored when updating via keyboard,"Stock is 4, enter 25 and press Enter, cart accepts 25",High
+BUG-0046,Cart,2026-02-09,Free shipping progress bar overflows 100 percent,"Add $250 to cart over $50 threshold, bar extends past container",Low
+BUG-0047,Cart,2026-02-10,Bundle discount disappears when unrelated item deleted,"Add bundle + mug, delete mug, bundle discount drops",Medium
+BUG-0048,Cart,2026-02-11,Empty cart illustration fails to load on slow 3G,,Low
+BUG-0049,Payments,2026-02-01,Apple Pay sheet closes immediately on iOS 18,"Tap Apple Pay at checkout, sheet opens and dismisses in 200ms",Critical
+BUG-0050,Payments,2026-02-02,CVV field allows non-numeric characters,"Paste letters into CVV box, input accepts text until submit",Low
+BUG-0051,Payments,2026-02-03,Expired saved card selectable as default payment,"Open wallet with expired Visa, radio button stays enabled",Medium
+BUG-0052,Payments,2026-02-04,Partial refund webhook leaves order status Paid,"Trigger partial refund in gateway, order status never updates",High
+BUG-0053,Payments,2026-02-05,Invoice PDF shows rounded tax mismatch by 1 cent,"Download receipt for $19.99 order, line sum differs by $0.01",Low
+BUG-0054,Payments,2026-02-06,UPI QR code expires without countdown refresh,"Select UPI, wait 5 minutes, expired QR remains clickable",Medium
+BUG-0055,Payments,2026-02-07,Idempotency key missing on retry after timeout,"Simulate 504 timeout on charge, client retries and creates 2 charges",Critical
+BUG-0056,Payments,2026-02-08,Billing zip mismatch error message displays raw JSON,"Enter wrong billing zip, UI renders raw gateway payload",Medium
+BUG-0057,Payments,2026-02-09,Store credit balance goes negative on concurrent tabs,Submit two orders simultaneously using same $20 store credit,Low
+BUG-0058,Payments,2026-02-10,Saved card last-4 digits misaligned in Firefox,"Open payment methods in Firefox, card digits wrap onto two lines",Low
+BUG-0059,Payments,2026-02-11,PayPal popup blocked when triggered inside async callback,"Click PayPal button after shipping recalc, browser blocks popup",High
+BUG-0060,Search,2026-02-01,Empty search submission throws 500 error,"Click magnifying glass with blank input, server returns 500",High
+BUG-0061,Search,2026-02-02,Autocomplete dropdown stays open after pressing Escape,"Type shoe in search bar, press Esc, suggestions remain visible",Low
+BUG-0062,Search,2026-02-03,Special characters like ampersand break query parsing,"Search for H&M, results page shows zero hits and malformed URL",Medium
+BUG-0063,Search,2026-02-04,Sort by price low to high puts out-of-stock first,"Search laptop, sort ascending, unavailable items appear at top",Medium
+BUG-0064,Search,2026-02-05,Zero results page missing spellcheck suggestion,"Search keybord, no Did you mean keyboard link appears",Low
+BUG-0065,Search,2026-02-06,Voice search microphone button crashes on desktop Firefox,"Click mic icon in search bar on Firefox, uncaught TypeError",Medium
+BUG-0066,Search,2026-02-07,Pagination total count shows stale value after filtering,"Apply color Red filter, header still reads 1240 results",Low
+BUG-0067,Search,2026-02-08,SKU exact match ranked below unrelated accessories,"Search SKU-88412, exact product appears on page 2",High
+BUG-0068,Search,2026-02-09,Recent search history leaks across logged-out users,"Logout on shared kiosk, click search input, previous user queries show",Low
+BUG-0069,Search,2026-02-10,Category facet counts include archived products,,Low
+BUG-0070,Search,2026-02-11,Infinite scroll fetches page 3 repeatedly at bottom,"Scroll past 60 items, network tab fires duplicate ?page=3 calls",Medium
+BUG-0071,Checkout,2026-02-01,Express shipping option missing for Alaska orders,"Enter AK address, only Standard 7-day option appears",Medium
+BUG-0072,Checkout,2026-02-02,Order notes field strips newline formatting,"Type multi-line delivery instructions, confirmation shows one line",Low
+BUG-0073,Checkout,2026-02-03,Tax calculation uses billing state instead of shipping,"Set billing in OR and shipping in CA, tax calculates 0%",Critical
+BUG-0074,Checkout,2026-02-04,Back button from review step clears card inputs,"Click Back on step 3, all credit card fields reset",Medium
+BUG-0075,Checkout,2026-02-05,Guest checkout email field trims plus aliases,"Enter user+test@example.com, saved order strips +test",Medium
+BUG-0076,Checkout,2026-02-06,Pickup store map fails to center on user postcode,"Choose Store Pickup, enter 94107, map remains centered on 0,0",Low
+BUG-0077,Checkout,2026-02-07,Estimated delivery date shows past weekend date,"View shipping options on Friday night, ETA displays prior Sunday",Medium
+BUG-0078,Checkout,2026-02-08,Terms checkbox label not linked for screen readers,"Navigate checkout with NVDA, checkbox announces unlabeled",Medium
+BUG-0079,Checkout,2026-02-09,Order confirmation page exposes internal warehouse ID,"Complete order, network response leaks internal fulfillment token",High
+BUG-0080,Checkout,2026-02-10,Gift message accepts script tags without escaping,"Enter <b>Hello</b> in gift note, renders raw HTML on receipt",Medium
+BUG-0081,Checkout,2026-02-11,Place Order button shifts layout when spinner appears,,Low
+BUG-0082,Profile,2026-02-01,Phone number update ignores country dial code,"Select +44 and save number, profile stores +1 prefix",High
+BUG-0083,Profile,2026-02-02,Delete account button succeeds without password confirm,"Click Delete Account, account deleted immediately with no re-auth",Medium
+BUG-0084,Profile,2026-02-03,Date of birth picker blocks leap day Feb 29,"Try selecting 1996-02-29 in DOB calendar, day is disabled",Low
+BUG-0085,Profile,2026-02-04,Saved address edit creates duplicate entry instead,"Edit primary address and save, two identical addresses appear",Medium
+BUG-0086,Profile,2026-02-05,Download personal data export returns empty ZIP,"Click Export My Data, downloaded archive is 0 bytes",High
+BUG-0087,Profile,2026-02-06,Timezone dropdown defaults to UTC after saving bio,"Update bio text and save, timezone reverts from IST to UTC",Low
+BUG-0088,Profile,2026-02-07,Two-factor QR code clipped on 1280px laptop screen,"Enable 2FA in security tab, bottom of QR modal cut off",Medium
+BUG-0089,Profile,2026-02-08,Display name rejects accented Unicode characters,"Enter Jose with acute accent, validation says letters only",Low
+BUG-0090,Profile,2026-02-09,Order history CSV export shifts columns on commas,"Export orders with comma in street address, CSV columns misaligned",Medium
+BUG-0091,Profile,2026-02-10,Linked devices list shows stale IP from last month,"Open Active Sessions, current session displays old IP",Low
+BUG-0092,Profile,2026-02-11,Newsletter preference toggle reverts on page reload,,Low
+BUG-0093,Notifications,2026-02-01,Push notification deep link opens home instead of order,"Tap Order Shipped push alert, app lands on Home feed",Medium
+BUG-0094,Notifications,2026-02-02,Unread badge count stays at 1 after reading all,"Open bell menu, click Mark all read, red dot persists",Low
+BUG-0095,Notifications,2026-02-03,SMS alerts sent during user configured quiet hours,"Set quiet hours 22:00-07:00, promo SMS still arrives at 02:00",Medium
+BUG-0096,Notifications,2026-02-04,Unsubscribe link in footer returns expired token error,"Click Unsubscribe in weekly email, page displays invalid token",High
+BUG-0097,Notifications,2026-02-05,Price drop alert triggers when price increases,"Watch $100 item, price changes to $110, alert email fires",Medium
+BUG-0098,Notifications,2026-02-06,In-app toast queue stacks 10 banners covering nav,"Perform bulk update, 10 overlapping toasts block top menu",Low
+BUG-0099,Notifications,2026-02-07,Webhook retry sends payload without HMAC signature,"Fail webhook once, second delivery lacks X-Signature header",High
+BUG-0100,Notifications,2026-02-08,Digest email renders raw template variable {{first_name}},"Receive Monday digest email, greeting shows literal {{first_name}}",Medium
+BUG-0101,Notifications,2026-02-09,Slack integration posts private admin notes publicly,"Add internal comment on ticket, Slack channel receives full note",Low
+BUG-0102,Notifications,2026-02-10,Sound chime plays even when desktop alerts muted,"Disable notification sound in settings, chime still triggers",Low
+BUG-0103,Notifications,2026-02-11,Notification timestamps display UTC instead of local time,,Low
+BUG-0104,Payments,2026-02-12,Webhook signature check bypassed when header omitted,"Send POST /payments/webhook without X-Stripe-Sig, returns 200 OK",Medium
+BUG-0105,Search,2026-02-13,Synonym map fails for pluralized brand queries,"Search Airpods vs Airpod, plural returns 0 matches",Low
+BUG-0106,Checkout,2026-02-14,Double tap on Pay Now submits two orders on slow network,"Throttle to slow 3G, tap Pay Now twice quickly, 2 order IDs created",Critical
+BUG-0107,Cart,2026-02-15,Wishlist move-to-cart leaves item in wishlist,"Click Move to Cart from wishlist, item duplicates instead of moving",Low
+BUG-0108,Login,2026-03-01,Page crashes,,Critical
+BUG-0109,Cart,2026-03-02,Page crashes,,Critical
+BUG-0110,Checkout,2026-03-03,Submit button unresponsive,"Fill all checkout fields, click Submit, nothing happens",High
+BUG-0111,Profile,2026-03-04,Submit button unresponsive,"Edit profile phone number, click Submit, no network call fires",High
+BUG-0112,Login,2026-01-04,Cannot login after password reset,"Reset password via email link, enter new password, login fails",Critical

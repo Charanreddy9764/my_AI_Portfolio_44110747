@@ -1,0 +1,10 @@
+Compare only these two bug reports. Decide whether they are the same underlying defect.
+Return a valid JSON object with exactly these fields:
+{{"duplicate": true or false, "reason": "short evidence-based explanation"}}
+
+Bug A: {left_json}
+Bug B: {right_json}
+
+The bugs are in the same module. Consider matching behavior and reproduction steps, but do not treat only
+a shared module or generic title as proof. A missing or empty steps field is not, by itself, sufficient to
+declare a duplicate.

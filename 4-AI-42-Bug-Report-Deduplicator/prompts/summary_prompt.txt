@@ -1,0 +1,3 @@
+Write a concise developer-ready bug summary for this bug.
+Include: summary, likely affected behavior, reproduction steps, and a suggested validation check.
+Do not invent evidence that is absent. Bug: {bug_json}

@@ -1,0 +1,7 @@
+Assign a severity to this one bug and explain it.
+Return a valid JSON object with exactly these fields:
+{{"ai_severity": "Low|Medium|High|Critical", "justification": "short reason"}}
+
+Bug: {bug_json}
+
+Use impact, scope, and security/data-loss risk. AI severity is independent of reporter_severity.
